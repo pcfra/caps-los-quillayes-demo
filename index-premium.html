@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caps Los Quillayes — Centro de Atención Psicológica en La Florida</title>
+<meta name="description" content="Centro de Atención Psicológica Caps Los Quillayes. Evaluación, Psicoterapia e Intervención Psicológica individual, familiar y de parejas. Terapia Ocupacional y Fonoaudiología. Agenda tu hora.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%2314328c'%3E%3Cellipse cx='24' cy='12' rx='6' ry='11' opacity='.85'/%3E%3Cellipse cx='24' cy='12' rx='6' ry='11' opacity='.85' transform='rotate(60 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='6' ry='11' opacity='.85' transform='rotate(120 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='6' ry='11' opacity='.85' transform='rotate(180 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='6' ry='11' opacity='.85' transform='rotate(240 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='6' ry='11' opacity='.85' transform='rotate(300 24 24)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#14328c; --navy-dark:#0c2266; --sky:#5aa8e8; --sky-light:#c9e4fb;
+    --bg:#ffffff; --bg-soft:#f4f8fc; --text:#1e293b; --muted:#64748b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; overflow-x:hidden; }
+  body { overflow-x:hidden; }
+  body { font-family:'Segoe UI', system-ui, sans-serif; color:var(--text); line-height:1.6; background:var(--bg); }
+  a { text-decoration:none; color:inherit; }
+  img { max-width:100%; display:block; }
+  .fade-up { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  .wa-float {
+    position:fixed; bottom:24px; right:24px; z-index:999;
+    background:#25d366; color:#fff; border-radius:50px; padding:14px 20px;
+    font-weight:700; display:flex; align-items:center; gap:8px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .2s;
+  }
+  .wa-float:hover { transform:scale(1.06); }
+  .wa-float svg { width:22px; height:22px; }
+
+  header {
+    position:sticky; top:0; z-index:200; padding:14px 24px;
+    background:rgba(12,34,102,.55); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    transition:background .3s;
+  }
+  header.scrolled { background:rgba(12,34,102,.92); }
+  .header-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+  .logo { display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-size:1.15em; letter-spacing:.3px; }
+  .logo svg { width:36px; height:36px; flex-shrink:0; }
+  nav ul { display:flex; gap:24px; list-style:none; }
+  nav a { color:#fff; font-weight:600; font-size:.93em; }
+  nav a:hover { color:var(--sky-light); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .hamburger span { width:26px; height:3px; background:#fff; border-radius:2px; }
+
+  .hero {
+    position:relative; overflow:hidden;
+    background:linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, var(--sky) 140%);
+    color:#fff; text-align:center; padding:150px 20px 130px;
+  }
+  .hero::before, .hero::after {
+    content:''; position:absolute; border-radius:50%; opacity:.16; background:#fff;
+  }
+  .hero::before { width:520px; height:520px; top:-220px; right:-160px; }
+  .hero::after { width:360px; height:360px; bottom:-180px; left:-120px; background:var(--sky-light); opacity:.14; }
+  .hero-content { position:relative; z-index:2; }
+  .hero-badge { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.4); color:#fff; padding:6px 18px; border-radius:30px; font-size:.85em; font-weight:700; letter-spacing:.5px; margin-bottom:22px; }
+  .hero h1 { font-size:2.6em; max-width:820px; margin:0 auto 18px; }
+  .hero p { font-size:1.12em; max-width:640px; margin:0 auto 34px; opacity:.94; }
+  .hero-services { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:36px; }
+  .hero-services span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:6px 14px; border-radius:20px; font-size:.85em; }
+  .cta-btn {
+    display:inline-block; background:#fff; color:var(--navy); padding:16px 36px;
+    border-radius:8px; font-weight:800; font-size:1.05em; transition:background .2s, transform .2s;
+  }
+  .cta-btn:hover { background:var(--sky-light); transform:translateY(-2px); }
+
+  .section { padding:84px 24px; max-width:1200px; margin:0 auto; }
+  .section-title { font-size:2.1em; color:var(--navy); margin-bottom:10px; text-align:center; }
+  .section-subtitle { color:var(--muted); font-size:1.05em; max-width:680px; margin:0 auto 46px; text-align:center; }
+
+  .problema { background:var(--bg-soft); }
+  .problema-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
+  .problema-item { display:flex; gap:14px; align-items:flex-start; background:#fff; padding:22px 24px; border-radius:14px; border:1px solid #e6edf5; }
+  .problema-item svg { width:26px; height:26px; flex-shrink:0; color:var(--sky); margin-top:2px; }
+  .problema-item p { color:var(--text); font-size:.96em; }
+
+  .enfoque-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:30px; margin-top:10px; }
+  .enfoque-item { text-align:center; }
+  .enfoque-num { width:48px; height:48px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1em; margin:0 auto 14px; }
+  .enfoque-item h3 { color:var(--navy); font-size:1.05em; margin-bottom:8px; }
+  .enfoque-item p { color:var(--muted); font-size:.92em; }
+
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:26px; }
+  .service-card { background:var(--bg-soft); border-radius:16px; padding:30px 26px; text-align:center; transition:transform .25s, box-shadow .25s; }
+  .service-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(20,50,140,.12); }
+  .service-card svg { width:44px; height:44px; margin:0 auto 16px; color:var(--navy); }
+  .service-card h3 { color:var(--navy); font-size:1.1em; margin-bottom:8px; }
+  .service-card p { color:var(--muted); font-size:.92em; }
+  .services-note { text-align:center; margin-top:38px; color:var(--muted); font-size:.98em; }
+  .services-note strong { color:var(--navy); }
+
+  .team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px; }
+  .team-card { background:#fff; border:1px solid #e6edf5; border-radius:16px; overflow:hidden; transition:transform .25s, box-shadow .25s; }
+  .team-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(20,50,140,.1); }
+  .team-photo { width:100%; height:220px; overflow:hidden; background:var(--bg-soft); }
+  .team-photo img { width:100%; height:100%; object-fit:cover; }
+  .team-body { padding:20px 22px 24px; }
+  .team-body h3 { color:var(--navy); font-size:1.12em; margin-bottom:4px; }
+  .team-role { color:var(--sky); font-weight:700; font-size:.86em; margin-bottom:10px; }
+  .team-body summary { cursor:pointer; color:var(--navy); font-weight:700; font-size:.88em; list-style:none; }
+  .team-body summary::-webkit-details-marker { display:none; }
+  .team-body summary::after { content:'Ver más ↓'; }
+  details[open] summary::after { content:'Ver menos ↑'; }
+  .team-bio { color:var(--muted); font-size:.9em; margin-top:10px; }
+  .team-btn { display:inline-block; margin-top:14px; background:var(--navy); color:#fff; padding:9px 18px; border-radius:6px; font-weight:700; font-size:.85em; transition:background .2s; }
+  .team-btn:hover { background:var(--navy-dark); }
+
+  .agenda { background:var(--bg-soft); }
+  .agenda-box { background:#fff; border-radius:20px; padding:40px; box-shadow:0 10px 34px rgba(20,50,140,.08); max-width:760px; margin:0 auto; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .form-group { display:flex; flex-direction:column; gap:6px; }
+  .form-group.full { grid-column:1 / -1; }
+  .form-group label { font-size:.88em; font-weight:700; color:var(--navy); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding:12px 14px; border:1px solid #d5dfec; border-radius:8px; font-size:.95em; font-family:inherit; color:var(--text);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:2px solid var(--sky); border-color:var(--sky); }
+  .form-group textarea { resize:vertical; min-height:80px; }
+  .form-note { font-size:.85em; color:var(--muted); margin-top:6px; }
+  .form-status { margin-top:16px; padding:12px 16px; border-radius:8px; font-size:.9em; display:none; }
+  .form-status.ok { display:block; background:#e6f7ec; color:#1a7a3f; }
+  .form-status.err { display:block; background:#fdeceb; color:#b3261e; }
+  .submit-btn { border:none; cursor:pointer; width:100%; }
+  .submit-btn:disabled { opacity:.6; cursor:not-allowed; }
+
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+  .contact-info h3 { color:var(--navy); margin-bottom:14px; }
+  .contact-info p { margin-bottom:12px; color:var(--muted); }
+  .contact-info a { color:var(--navy); font-weight:700; }
+  .social-row { display:flex; gap:14px; margin-top:18px; }
+  .social-row a { width:42px; height:42px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+  .social-row a:hover { background:var(--sky); }
+  .social-row svg { width:20px; height:20px; }
+  .map-wrap { border-radius:16px; overflow:hidden; box-shadow:0 10px 28px rgba(20,50,140,.1); height:100%; min-height:320px; }
+  .map-wrap iframe { width:100%; height:100%; min-height:320px; border:0; }
+
+  footer { background:var(--navy-dark); color:#cbd9f0; padding:56px 24px 24px; }
+  .footer-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:36px; margin-bottom:36px; }
+  .footer-col h3 { color:#fff; font-size:1em; margin-bottom:14px; }
+  .footer-col p, .footer-col a { font-size:.9em; margin-bottom:8px; display:block; }
+  .footer-col a:hover { color:#fff; }
+  .footer-logo { display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; margin-bottom:12px; }
+  .footer-logo img { width:34px; height:34px; border-radius:50%; }
+  .footer-bottom { max-width:1200px; margin:0 auto; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); font-size:.82em; text-align:center; color:#93a8cf; }
+
+  @media (max-width: 860px) {
+    nav ul { position:fixed; top:64px; right:0; flex-direction:column; background:var(--navy-dark); width:220px; padding:20px; border-radius:0 0 0 12px; transform:translateX(100%); transition:transform .3s; gap:18px; }
+    nav ul.open { transform:translateX(0); }
+    .hamburger { display:flex; }
+    .hero h1 { font-size:2em; }
+    .form-grid { grid-template-columns:1fr; }
+    .contact-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a class="wa-float" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20una%20hora%20en%20Caps%20Los%20Quillayes" target="_blank" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.36a9.86 9.86 0 0 0 4.62 1.15h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2Zm0 18.02h-.01a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06.77.82-2.98-.2-.31a8.1 8.1 0 0 1-1.24-4.28c0-4.48 3.65-8.13 8.13-8.13 2.17 0 4.21.85 5.75 2.38a8.07 8.07 0 0 1 2.38 5.75c0 4.48-3.65 8.11-8.14 8.11Zm4.45-6.08c-.24-.12-1.44-.71-1.67-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.87 2.34.99 2.5.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+  WhatsApp
+</a>
+
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none">
+        <g fill="#fff">
+          <ellipse cx="24" cy="12" rx="6" ry="11" opacity=".85"/>
+          <ellipse cx="24" cy="12" rx="6" ry="11" opacity=".85" transform="rotate(60 24 24)"/>
+          <ellipse cx="24" cy="12" rx="6" ry="11" opacity=".85" transform="rotate(120 24 24)"/>
+          <ellipse cx="24" cy="12" rx="6" ry="11" opacity=".85" transform="rotate(180 24 24)"/>
+          <ellipse cx="24" cy="12" rx="6" ry="11" opacity=".85" transform="rotate(240 24 24)"/>
+          <ellipse cx="24" cy="12" rx="6" ry="11" opacity=".85" transform="rotate(300 24 24)"/>
+        </g>
+      </svg>
+      Caps Los Quillayes
+    </div>
+    <nav>
+      <ul id="navList">
+        <li><a href="#enfoque">Enfoque</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#agenda">Agenda tu hora</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">Centro de Atención Psicológica · La Florida</span>
+    <h1 class="fade-up">Caps Los Quillayes</h1>
+    <p class="fade-up">Evaluación, Psicoterapia e Intervención Psicológica individual, familiar y de parejas. Terapia Ocupacional y Fonoaudiología. Atendemos niños, adolescentes y adultos.</p>
+    <div class="hero-services fade-up">
+      <span>Psicoterapia individual</span>
+      <span>Terapia de pareja</span>
+      <span>Terapia familiar</span>
+      <span>Niños y adolescentes</span>
+      <span>Terapia Ocupacional</span>
+      <span>Fonoaudiología</span>
+    </div>
+    <a href="#agenda" class="cta-btn fade-up">Agenda tu hora</a>
+  </div>
+</section>
+
+<section class="section problema">
+  <h2 class="section-title fade-up">¿Te sientes identificado con esto?</h2>
+  <p class="section-subtitle fade-up">Muchas personas llegan a terapia atravesando situaciones como estas. No estás solo/a, y pedir ayuda es un buen primer paso.</p>
+  <div class="problema-grid">
+    <div class="problema-item fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <p>Ansiedad, estrés o preocupación constante que afecta tu día a día.</p>
+    </div>
+    <div class="problema-item fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+      <p>Conflictos de pareja o dificultades para comunicarse en familia.</p>
+    </div>
+    <div class="problema-item fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21C7 17 3 13.5 3 9.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 3.5C21 13.5 17 17 12 21Z"/></svg>
+      <p>Procesos de duelo, cambios importantes o momentos difíciles.</p>
+    </div>
+    <div class="problema-item fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 20v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <p>Dificultades de aprendizaje, conducta o desarrollo en niños y adolescentes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="enfoque">
+  <h2 class="section-title fade-up">Nuestro Enfoque</h2>
+  <p class="section-subtitle fade-up">Así trabajamos contigo desde el primer contacto.</p>
+  <div class="enfoque-grid">
+    <div class="enfoque-item fade-up">
+      <div class="enfoque-num">1</div>
+      <h3>Agenda tu hora</h3>
+      <p>Eliges profesional, día y horario según tu disponibilidad.</p>
+    </div>
+    <div class="enfoque-item fade-up">
+      <div class="enfoque-num">2</div>
+      <h3>Primera sesión</h3>
+      <p>Conversamos tu situación en un espacio seguro y confidencial.</p>
+    </div>
+    <div class="enfoque-item fade-up">
+      <div class="enfoque-num">3</div>
+      <h3>Plan a tu medida</h3>
+      <p>Definimos juntos un proceso terapéutico ajustado a tus objetivos.</p>
+    </div>
+    <div class="enfoque-item fade-up">
+      <div class="enfoque-num">4</div>
+      <h3>Acompañamiento</h3>
+      <p>Seguimos el proceso contigo, con seguimiento cercano y profesional.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <h2 class="section-title fade-up">Nuestros Servicios</h2>
+  <p class="section-subtitle fade-up">Atención especializada para cada etapa de la vida, en un espacio seguro y confidencial.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+      <h3>Evaluación Psicológica</h3>
+      <p>Diagnóstico integral para orientar el proceso terapéutico más adecuado.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21C7 17 3 13.5 3 9.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 3.5C21 13.5 17 17 12 21Z"/></svg>
+      <h3>Psicoterapia Individual</h3>
+      <p>Acompañamiento personalizado para niños, adolescentes y adultos.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 20v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <h3>Terapia Familiar</h3>
+      <p>Intervención sistémica para mejorar la dinámica y comunicación familiar.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+      <h3>Terapia de Parejas</h3>
+      <p>Espacio de trabajo conjunto para fortalecer la relación de pareja.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 12h4l2-8 4 16 2-8h4"/></svg>
+      <h3>Intervención Psicológica</h3>
+      <p>Abordaje activo frente a crisis y necesidades específicas de cada consultante.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <h3>Terapia Ocupacional</h3>
+      <p>Desarrollo de habilidades para la autonomía en la vida diaria.</p>
+    </div>
+  </div>
+  <p class="services-note fade-up">También contamos con atención de <strong>Fonoaudiología</strong>. Consulta disponibilidad al agendar tu hora.</p>
+</section>
+
+<section class="section" id="equipo" style="background:var(--bg-soft);">
+  <h2 class="section-title fade-up">Nuestro Equipo</h2>
+  <p class="section-subtitle fade-up">Profesionales especializados, listos para acompañarte en tu proceso.</p>
+  <div class="team-grid">
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/katherina-gonzalez.png" alt="Katherina González Ruiz"></div>
+      <div class="team-body">
+        <h3>Katherina González Ruiz</h3>
+        <div class="team-role">Neuropsicóloga · Niños y Adolescentes</div>
+        <details><summary></summary>
+          <p class="team-bio">Diplomada en Neuropsicología y Neuropsiquiatría (PUC) y en Herramientas de Neuropsicología (PUC). Cuenta con cupos para atención de niños y adolescentes.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Katherina%20Gonz%C3%A1lez" target="_blank">Agendar con ella</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/cristopher-castro.png" alt="Cristopher Castro Avilés"></div>
+      <div class="team-body">
+        <h3>Cristopher Castro Avilés</h3>
+        <div class="team-role">Mg. Ps. · Psicólogo Clínico</div>
+        <details><summary></summary>
+          <p class="team-bio">Especialista con agenda disponible para atención psicológica en el centro.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Cristopher%20Castro" target="_blank">Agendar con él</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/samuel-blanc.png" alt="Samuel Blanc"></div>
+      <div class="team-body">
+        <h3>Mg. Ps. Samuel Blanc</h3>
+        <div class="team-role">Psicólogo Clínico · Psicoterapeuta Sistémico Relacional</div>
+        <details><summary></summary>
+          <p class="team-bio">Psicólogo clínico con 9 años de experiencia. Formación de posgrado en Psicoterapia Sistémica y Psicoterapia Relacional, trabajando tanto las relaciones del sujeto consigo mismo y el mundo, como su historicidad. Agenda disponible de lunes a viernes.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Samuel%20Blanc" target="_blank">Agendar con él</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/cristofer-lara.png" alt="Cristofer Lara"></div>
+      <div class="team-body">
+        <h3>Mg. Ps. Cristofer Lara</h3>
+        <div class="team-role">Psicólogo Clínico · Psicoterapeuta Sistémico Dialógico</div>
+        <details><summary></summary>
+          <p class="team-bio">Posgrado en sexología y psicoterapia sistémica de parejas. Psicoterapia individual, de pareja y familia. Agenda disponible de lunes a sábado.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Cristofer%20Lara" target="_blank">Agendar con él</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/constanza-alcaino.png" alt="Constanza Alcaíno S."></div>
+      <div class="team-body">
+        <h3>Constanza Alcaíno S.</h3>
+        <div class="team-role">Psicóloga Clínica · Especialista en Terapia Reparatoria</div>
+        <details><summary></summary>
+          <p class="team-bio">Orienta su trabajo hacia la prevención y el abordaje clínico del trauma complejo en mujeres víctimas de abuso sexual. Psicoterapia sistémica breve para el abordaje de trastornos de ansiedad y del estado de ánimo. Atención de adultos y adolescentes.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Constanza%20Alca%C3%ADno" target="_blank">Agendar con ella</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/maria-paz-aedo.png" alt="María Paz Aedo"></div>
+      <div class="team-body">
+        <h3>María Paz Aedo</h3>
+        <div class="team-role">Psicóloga Clínica · Psicoterapia Psicoanalítica</div>
+        <details><summary></summary>
+          <p class="team-bio">Diplomada en teoría y clínica psicoanalítica (PUC). Enfoque en las necesidades únicas de cada consultante, en un espacio seguro y confidencial. Atención de adultos y adolescentes.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Mar%C3%ADa%20Paz%20Aedo" target="_blank">Agendar con ella</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/sergio-espinoza.png" alt="Sergio Espinoza Parra"></div>
+      <div class="team-body">
+        <h3>Prof. Sergio Espinoza Parra</h3>
+        <div class="team-role">PhD, Mg. · Doctor en Psicología y Psicoterapeuta</div>
+        <details><summary></summary>
+          <p class="team-bio">Doctor en Psicología Social y de las Organizaciones. Magíster en Psicología Clínica Psicoanalítica. Más de 20 años de experiencia en Psicología Clínica, Investigación Avanzada y Docencia.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Sergio%20Espinoza" target="_blank">Agendar con él</a>
+      </div>
+    </div>
+
+    <div class="team-card fade-up">
+      <div class="team-photo"><img src="assets/equipo/daniela-canales.png" alt="Daniela Canales E."></div>
+      <div class="team-body">
+        <h3>Ps. Daniela Canales E.</h3>
+        <div class="team-role">Psicóloga Clínica · Infanto-Juvenil y Adultos</div>
+        <details><summary></summary>
+          <p class="team-bio">Psicoterapia infanto-juvenil y de adultos, en un espacio seguro y confidencial para explorar emociones y encontrar soluciones.</p>
+        </details>
+        <a class="team-btn" href="https://wa.me/56979867923?text=Hola%2C%20quiero%20agendar%20hora%20con%20Daniela%20Canales" target="_blank">Agendar con ella</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section agenda" id="agenda">
+  <h2 class="section-title fade-up">Agenda tu Hora</h2>
+  <p class="section-subtitle fade-up">Cuéntanos con quién, qué día y horario prefieres. Confirmamos tu hora por WhatsApp y correo.</p>
+  <div class="agenda-box fade-up">
+    <form id="agendaForm">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group full">
+          <label for="psicologo">Profesional</label>
+          <select id="psicologo" name="psicologo" required>
+            <option value="">Selecciona un profesional</option>
+            <option>Katherina González Ruiz</option>
+            <option>Cristopher Castro Avilés</option>
+            <option>Samuel Blanc</option>
+            <option>Cristofer Lara</option>
+            <option>Constanza Alcaíno S.</option>
+            <option>María Paz Aedo</option>
+            <option>Sergio Espinoza Parra</option>
+            <option>Daniela Canales E.</option>
+            <option>No tengo preferencia</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dia">Día preferido</label>
+          <select id="dia" name="dia" required>
+            <option value="">Selecciona un día</option>
+            <option>Lunes</option>
+            <option>Martes</option>
+            <option>Miércoles</option>
+            <option>Jueves</option>
+            <option>Viernes</option>
+            <option>Sábado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="franja">Horario preferido</label>
+          <select id="franja" name="franja" required>
+            <option value="">Selecciona horario</option>
+            <option>Mañana</option>
+            <option>Tarde</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="mensaje">Mensaje (opcional)</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente el motivo de tu consulta"></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="cta-btn submit-btn" style="background:var(--navy); color:#fff;" id="submitBtn">Solicitar hora</button>
+        </div>
+      </div>
+      <p class="form-note">Al enviar, tu solicitud llega al centro por correo y se abre WhatsApp con el resumen de tu solicitud. La hora queda sujeta a confirmación de disponibilidad.</p>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <h2 class="section-title fade-up">Contacto</h2>
+  <p class="section-subtitle fade-up">Visítanos o escríbenos, con gusto te atendemos.</p>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <h3>Caps Los Quillayes</h3>
+      <p>📍 Maestranza 11469, La Florida, Santiago, Chile</p>
+      <p>📞 <a href="https://wa.me/56979867923" target="_blank">+56 9 7986 7923</a></p>
+      <p>✉️ <a href="mailto:capslosquillayes@gmail.com">capslosquillayes@gmail.com</a></p>
+      <p>🕒 Atención de Lunes a Sábado</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/capslosquillayes/" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://www.threads.com/@capslosquillayes" target="_blank" aria-label="Threads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c5 0 8 3.2 8 8.8 0 5.6-3 9.2-8 9.2s-8-3.6-8-9.2C4 6.2 7 3 12 3Zm0 6.2c-2 0-3.2 1.2-3.2 2.8 0 1.6 1.2 2.6 3 2.6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="map-wrap fade-up">
+      <iframe src="https://maps.google.com/maps?q=Maestranza%2011469%2C%20La%20Florida%2C%20Santiago%2C%20Chile&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="assets/logo.jpg" alt="Caps Los Quillayes">
+        Caps Los Quillayes
+      </div>
+      <p>Centro de Atención Psicológica en La Florida. Evaluación, Psicoterapia e Intervención Psicológica individual, familiar y de parejas.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Contacto</h3>
+      <a href="https://wa.me/56979867923" target="_blank">+56 9 7986 7923</a>
+      <a href="mailto:capslosquillayes@gmail.com">capslosquillayes@gmail.com</a>
+      <p>Maestranza 11469, La Florida</p>
+    </div>
+    <div class="footer-col">
+      <h3>Navegación</h3>
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#agenda">Agenda tu hora</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Caps Los Quillayes · Hecho por FGF Digital SPA</div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+  const hamburger = document.getElementById('hamburger');
+  const navList = document.getElementById('navList');
+  hamburger.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  const CENTRO_WHATSAPP = '56979867923';
+  const CENTRO_EMAIL = 'capslosquillayes@gmail.com';
+
+  const form = document.getElementById('agendaForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusEl = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value;
+    const telefono = document.getElementById('telefono').value;
+    const email = document.getElementById('email').value;
+    const psicologo = document.getElementById('psicologo').value;
+    const dia = document.getElementById('dia').value;
+    const franja = document.getElementById('franja').value;
+    const mensaje = document.getElementById('mensaje').value;
+
+    const resumen = `Hola, quiero agendar hora en Caps Los Quillayes.\nNombre: ${nombre}\nTeléfono: ${telefono}\nCorreo: ${email}\nProfesional: ${psicologo}\nDía preferido: ${dia}\nHorario preferido: ${franja}\nMensaje: ${mensaje || '-'}`;
+    const waLink = `https://wa.me/${CENTRO_WHATSAPP}?text=${encodeURIComponent(resumen)}`;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CENTRO_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Nueva solicitud de hora — ${nombre}`,
+          Nombre: nombre,
+          Teléfono: telefono,
+          Correo: email,
+          Profesional: psicologo,
+          'Día preferido': dia,
+          'Horario preferido': franja,
+          Mensaje: mensaje || '-'
+        })
+      });
+
+      if (!res.ok) throw new Error('No se pudo enviar el correo');
+
+      statusEl.className = 'form-status ok';
+      statusEl.textContent = '¡Solicitud enviada! Te contactaremos para confirmar tu hora. Abriendo WhatsApp...';
+      form.reset();
+      window.open(waLink, '_blank');
+    } catch (err) {
+      statusEl.className = 'form-status err';
+      statusEl.textContent = 'No pudimos enviar el correo automático, pero puedes continuar por WhatsApp.';
+      window.open(waLink, '_blank');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Solicitar hora';
+    }
+  });
+</script>
+</body>
+</html>
